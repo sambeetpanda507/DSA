@@ -45,3 +45,16 @@ func (t *TrieNode) Insert(word string, idx int) {
 
 	t.Children[i].Insert(word, idx+1)
 }
+
+func (t *TrieNode) Find(word string, idx int) bool {
+	if idx == len(word) {
+		return t.isLast
+	}
+
+	i := int(word[idx] - 'a')
+	if t.Children[i] == nil {
+		return false
+	}
+
+	return t.Children[i].Find(word, idx+1)
+}
