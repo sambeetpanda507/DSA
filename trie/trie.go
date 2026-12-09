@@ -1,8 +1,8 @@
+// Package trie implements a prefix tree (trie) for storing and searching
+// lowercase words a-z.
 package trie
 
-// Here I am thinking to build a trie or k-ary tree
-
-// Trie of trie
+// Trie is a node in a prefix tree; each node has up to 26 children.
 type Trie struct {
 	Children [26]*Trie
 	isLast   bool
