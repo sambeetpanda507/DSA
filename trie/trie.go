@@ -1,32 +1,20 @@
-package main
-
-import "fmt"
-
-func main() {
-	words := []string{"golang", "is", "cool"}
-	trie := NewTrie()
-	for _, w := range words {
-		trie.Insert(w, 0)
-	}
-
-	fmt.Println(trie)
-}
+package trie
 
 // Here I am thinking to build a trie or k-ary tree
 
-// TrieNode of trie
-type TrieNode struct {
-	Children [26]*TrieNode
+// Trie of trie
+type Trie struct {
+	Children [26]*Trie
 	isLast   bool
 }
 
 // NewTrie function creates a new node and returns the reference of it
-func NewTrie() *TrieNode {
-	return &TrieNode{Children: [26]*TrieNode{}, isLast: false}
+func NewTrie() *Trie {
+	return &Trie{Children: [26]*Trie{}, isLast: false}
 }
 
 // Insert function is used to insert a new word into the trie
-func (t *TrieNode) Insert(word string, idx int) {
+func (t *Trie) Insert(word string, idx int) {
 	if idx == len(word) {
 		return
 	}
@@ -46,7 +34,7 @@ func (t *TrieNode) Insert(word string, idx int) {
 	t.Children[i].Insert(word, idx+1)
 }
 
-func (t *TrieNode) Find(word string, idx int) bool {
+func (t *Trie) Find(word string, idx int) bool {
 	if idx == len(word) {
 		return t.isLast
 	}
@@ -57,4 +45,17 @@ func (t *TrieNode) Find(word string, idx int) bool {
 	}
 
 	return t.Children[i].Find(word, idx+1)
+}
+
+func (t *Trie) StartsWith(prefix string, idx int) bool {
+	if idx == len(prefix) {
+		return true
+	}
+
+	i := int(prefix[idx] - 'a')
+	if t.Children[i] == nil {
+		return false
+	}
+
+	return t.Children[i].StartsWith(prefix, idx+1)
 }
