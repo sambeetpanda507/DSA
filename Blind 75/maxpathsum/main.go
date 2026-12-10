@@ -11,12 +11,21 @@ type TreeNode struct {
 }
 
 func maxPathSum(root *TreeNode) int {
-	if root == nil {
-		return 0
+	res := root.Val
+	var dfs func(root *TreeNode) int
+	dfs = func(root *TreeNode) int {
+		if root == nil {
+			return 0
+		}
+
+		leftMax := max(0, dfs(root.Left))
+		rightMax := max(0, dfs(root.Right))
+		sumWithoutSplit := root.Val + max(leftMax, rightMax)
+		sumWithSplit := root.Val + leftMax + rightMax
+		res = max(res, sumWithSplit)
+		return sumWithoutSplit
 	}
 
-	leftSum := max(0, maxPathSum(root.Left))
-	rightSum := max(0, maxPathSum(root.Right))
-	allSum := root.Val + leftSum + rightSum
-	return
+	dfs(root)
+	return res
 }
